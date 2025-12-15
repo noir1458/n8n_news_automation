@@ -1,0 +1,18 @@
+services:
+  n8n:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_SECURE_FILE_SYSTEM=0
+      - GENERIC_TIMEZONE=Asia/Seoul
+
+      # Code 노드에서 외부 모듈 require 허용
+      - NODE_FUNCTION_ALLOW_EXTERNAL=iconv-lite
+      # (Dockerfile에 NODE_PATH 넣었지만, 여기에도 써두면 더 확실)
+      - NODE_PATH=/opt/n8n-external/node_modules
+
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+      - ./files:/files

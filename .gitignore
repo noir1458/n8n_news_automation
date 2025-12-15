@@ -1,0 +1,24 @@
+# n8n runtime data
+n8n_data/
+files/
+n8n_backup_*.tar.gz
+
+# Local secrets and env
+.env
+.env.*
+*.key
+*.pem
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Node artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS/filesystem noise
+.DS_Store
